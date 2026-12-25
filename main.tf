@@ -15,9 +15,13 @@ resource "aws_eks_access_entry" "karpenter_node" {
 
 resource "kubernetes_manifest" "karpenter_nodeclass" {
   manifest = yamldecode(
-    file("${path.module}/nodeclass.yaml")
+    templatefile("${path.module}/nodeclass.yaml", {
+      project        = var.project
+      environment    = var.environment
+      subnet_tier    = var.subnet_tier
+      node_role_name = var.node_role_name
+    })
   )
-
   depends_on = [
     helm_release.karpenter
   ]
