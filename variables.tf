@@ -8,6 +8,12 @@ variable "environment" {
   type        = string
 }
 
+variable "subnet_tier" {
+  description = "Subnet tier where Karpenter nodes should launch"
+  type        = string
+  default     = "private"
+}
+
 variable "region" {
     type = string
   
