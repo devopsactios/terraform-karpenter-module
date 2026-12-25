@@ -324,7 +324,9 @@ resource "aws_iam_policy" "resource_discovery" {
           "ec2:DescribeSecurityGroups",
           "ec2:DescribeSubnets",
           "ec2:DescribeAvailabilityZones",
-          "ec2:DescribeVpcs"
+          "ec2:DescribeVpcs",
+          "ec2:DescribeSpotPriceHistory"
+          
         ]
 
         Resource = "*"
