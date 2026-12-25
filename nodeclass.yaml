@@ -14,12 +14,15 @@ spec:
   # Discover existing private subnets
   subnetSelectorTerms:
     - tags:
-        karpenter.sh/discovery: roboshop-dev
-
+        Project: ${project}
+        Environment: ${environment}
+        Name: "*-${subnet_tier}-*"
   # Discover existing EKS security group
   securityGroupSelectorTerms:
     - tags:
-        karpenter.sh/discovery: roboshop-dev
+        Environment: ${environment}
+        project: ${project}
+        Name: "*eks_control_plane"
 
   # EC2 instance metadata configuration
   metadataOptions:
@@ -29,6 +32,6 @@ spec:
     httpTokens: required
 
   tags:
-    Project: roboshop
-    Environment: dev
+    Project: ${project}
+    Environment: ${environment}
     ManagedBy: karpenter
