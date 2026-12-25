@@ -12,3 +12,23 @@ resource "aws_eks_access_entry" "karpenter_node" {
   principal_arn = aws_iam_role.node.arn
   type          = "EC2_LINUX"
 }
+
+resource "kubernetes_manifest" "karpenter_nodeclass" {
+  manifest = yamldecode(
+    file("${path.module}/nodeclass.yaml")
+  )
+
+  depends_on = [
+    helm_release.karpenter
+  ]
+}
+
+resource "kubernetes_manifest" "karpenter_nodepool" {
+  manifest = yamldecode(
+    file("${path.module}/nodepool.yaml")
+  )
+
+  depends_on = [
+    kubernetes_manifest.karpenter_nodeclass
+  ]
+}
