@@ -47,7 +47,7 @@ variable "discovery_tag_value" {
     type = string
 }
 
-variable "Karpenter_version" {
+variable "karpenter_version" {
     description = "karpenter helm chart version"
     type = string
     default = "1.15.5"
